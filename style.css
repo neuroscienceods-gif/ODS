@@ -225,3 +225,36 @@ h2 em { color: var(--green); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Funcionalidades integradas com a API */
+.integration-section { background: #f4f6f9; }
+.integration-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.integration-card { padding: 32px; border: 1px solid #e3e9f0; border-radius: 15px; background: #fff; box-shadow: 0 12px 35px rgba(13,35,62,.06); }
+.integration-card h3 { margin: 12px 0 8px; color: var(--navy); font: 700 23px Poppins, sans-serif; }
+.integration-intro { color: var(--muted); font-size: 12px; }
+.screening-questions { margin: 22px 0; padding: 0; border: 0; }
+.screening-questions legend { margin-bottom: 10px; color: var(--navy); font: 700 12px Poppins, sans-serif; }
+.question-row { display: grid; grid-template-columns: 1fr 105px; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); color: #46566b; font-size: 11px; }
+.question-row select, .services-form input, .services-form select { width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #d8e1e9; border-radius: 7px; color: var(--ink); background: #fff; font: 11px Inter, sans-serif; }
+.question-row select:focus, .services-form input:focus, .services-form select:focus { outline: 2px solid rgba(0,168,232,.2); border-color: var(--cyan); }
+.integration-warning { margin: 18px 0 0; color: #8b735c; font-size: 10px; line-height: 1.6; }
+.form-feedback { min-height: 18px; margin: 12px 0 0; color: #66758a; font-size: 11px; }
+.form-feedback.error { color: #b42318; }
+.form-feedback.success { color: #18794e; }
+.api-result { margin-top: 18px; padding: 18px; border-radius: 10px; background: #edf7f3; color: #245b46; }
+.api-result h4 { margin: 0 0 8px; font: 700 16px Poppins, sans-serif; text-transform: capitalize; }
+.api-result p { margin: 5px 0; font-size: 11px; }
+.api-result ul { margin: 10px 0 0; padding-left: 18px; font-size: 11px; }
+.services-form { display: grid; gap: 13px; margin-top: 20px; }
+.services-form label { display: grid; gap: 6px; color: #526177; font-size: 11px; font-weight: 700; }
+.service-results { display: grid; gap: 10px; margin-top: 14px; }
+.service-item { padding: 14px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcfd; }
+.service-item h4 { margin: 0 0 5px; color: var(--navy); font: 700 13px Poppins, sans-serif; }
+.service-item p { margin: 3px 0; color: #66758a; font-size: 10px; }
+.empty-state { color: #8793a2; font-size: 11px; }
+@media (max-width: 800px) { .integration-grid { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .integration-card { padding: 23px 18px; }
+  .question-row { grid-template-columns: 1fr 92px; font-size: 10px; }
+}

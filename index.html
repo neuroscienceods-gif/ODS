@@ -29,6 +29,7 @@
         <a href="#solucao">Como funciona</a>
         <a href="#dados">O problema</a>
         <a href="#prevencao">Prevenção</a>
+        <a href="#autoavaliacao">Autoavaliação</a>
         <a class="nav-cta" href="#apoio">Encontre apoio <span>↗</span></a>
       </div>
     </nav>
@@ -152,6 +153,57 @@
       </div>
     </section>
 
+
+    <section class="section integration-section" id="autoavaliacao">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <span class="section-kicker">06 / FUNCIONALIDADES INTEGRADAS</span>
+            <h2>Um primeiro passo para o <em>autoconhecimento.</em></h2>
+          </div>
+          <p>Esta área se comunica com a API NeuroPrevent AI e consulta os serviços cadastrados no banco de dados.</p>
+        </div>
+
+        <div class="integration-grid">
+          <article class="integration-card">
+            <span class="card-label">AUTOAVALIAÇÃO EDUCATIVA</span>
+            <h3>Reflita sobre seus hábitos</h3>
+            <p class="integration-intro">Responda às cinco afirmações demonstrativas. Suas respostas são processadas pela API e não são armazenadas.</p>
+            <form id="screening-form">
+              <fieldset class="screening-questions">
+                <legend>Nos últimos meses...</legend>
+                <label class="question-row"><span>1. O consumo de álcool ou outras substâncias já afetou sua rotina?</span><select name="q1" required><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select></label>
+                <label class="question-row"><span>2. Você já teve dificuldade para controlar a frequência ou a quantidade do consumo?</span><select name="q2" required><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select></label>
+                <label class="question-row"><span>3. O consumo já prejudicou estudos, trabalho ou relacionamentos?</span><select name="q3" required><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select></label>
+                <label class="question-row"><span>4. Você já sentiu preocupação de familiares ou amigos sobre seu consumo?</span><select name="q4" required><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select></label>
+                <label class="question-row"><span>5. Você já tentou reduzir o consumo e encontrou dificuldades?</span><select name="q5" required><option value="">Selecione</option><option value="true">Sim</option><option value="false">Não</option></select></label>
+              </fieldset>
+              <button class="button button-primary" type="submit" id="screening-submit">Enviar respostas <span>→</span></button>
+              <p class="form-feedback" id="screening-feedback" role="status" aria-live="polite"></p>
+            </form>
+            <div class="api-result" id="screening-result" hidden aria-live="polite"></div>
+            <p class="integration-warning">Importante: questionário demonstrativo, não validado clinicamente. Não corresponde ao AUDIT ou DAST-10, não gera diagnóstico e não substitui avaliação profissional.</p>
+          </article>
+
+          <article class="integration-card services-card">
+            <span class="card-label">REDE DE ATENÇÃO · BANCO DE DADOS</span>
+            <h3>Encontre serviços de apoio</h3>
+            <p class="integration-intro">Pesquise UBS, CAPS e CAPS AD cadastrados no banco PostgreSQL do projeto.</p>
+            <form id="services-form" class="services-form">
+              <label>Cidade<input name="city" type="text" placeholder="Ex.: São Paulo"></label>
+              <label>Tipo de serviço<select name="service_type"><option value="">Todos os tipos</option><option value="UBS">UBS</option><option value="CAPS">CAPS</option><option value="CAPS AD">CAPS AD</option><option value="Unidade de Acolhimento">Unidade de Acolhimento</option></select></label>
+              <button class="button button-primary" type="submit">Buscar serviços <span>⌕</span></button>
+            </form>
+            <p class="form-feedback" id="services-feedback" role="status" aria-live="polite"></p>
+            <div class="service-results" id="service-results" aria-live="polite">
+              <p class="empty-state">Faça uma busca para consultar os registros disponíveis no banco de dados.</p>
+            </div>
+            <p class="integration-warning">A lista depende do cadastro de dados oficiais verificados. O banco começa vazio; nenhum endereço fictício é exibido.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="section prevention-section" id="prevencao">
       <div class="container prevention-layout">
         <div class="prevention-copy">
@@ -201,19 +253,7 @@
       <span>© 2026 NeuroPrevent AI · Projeto em desenvolvimento</span>
     </div>
   </footer>
-  <script>
-    const toggle = document.querySelector('.menu-toggle');
-    const links = document.querySelector('.nav-links');
-    toggle.addEventListener('click', () => {
-      const open = links.classList.toggle('is-open');
-      toggle.setAttribute('aria-expanded', open);
-      toggle.textContent = open ? '✕' : '☰';
-    });
-    links.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      links.classList.remove('is-open');
-      toggle.setAttribute('aria-expanded', 'false');
-      toggle.textContent = '☰';
-    }));
-  </script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
