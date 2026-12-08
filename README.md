@@ -2,6 +2,8 @@
 
 API inicial em Python 3.11, FastAPI, Pydantic e PostgreSQL 16/PostGIS, seguindo a arquitetura descrita no projeto.
 
+Vídeo: https://drive.google.com/file/d/1gVvoTJWf7hIAQpZbKA0vZgDTTTC8oU9P/view
+
 ## Endpoints
 
 - `GET /` — informações básicas.
